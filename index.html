@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interest &amp; Investment Calculator — User Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #142645;
+    --navy-deep: #0c1a30;
+    --navy-mid: #1f3a63;
+    --gold: #c9a227;
+    --gold-light: #e4c766;
+    --paper: #f4f5f0;
+    --paper-card: #fdfdfb;
+    --ink: #1b2436;
+    --ink-soft: #4a5568;
+    --line: #dcdfd6;
+    --formula-bg: #e8ecf3;
+    --formula-line: #35507e;
+    --tip-bg: #e7f1e6;
+    --tip-line: #3f7d4c;
+    --caution-bg: #faece0;
+    --caution-line: #c1622c;
+    --example-bg: #faf1d6;
+    --example-line: #b8901f;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Source Sans 3', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+  }
+
+  h1,h2,h3,h4{font-family:'Fraunces', serif; color:var(--navy); margin:0;}
+  a{color:inherit;}
+
+  .shell{display:flex; min-height:100vh;}
+
+  /* ---------- SIDEBAR ---------- */
+  .sidebar{
+    width:300px;
+    flex-shrink:0;
+    background:linear-gradient(180deg, var(--navy-deep), var(--navy) 55%, var(--navy-mid));
+    color:#dfe6f2;
+    position:sticky;
+    top:0;
+    height:100vh;
+    overflow-y:auto;
+    padding:28px 22px 40px;
+  }
+  .sidebar::-webkit-scrollbar{width:6px;}
+  .sidebar::-webkit-scrollbar-thumb{background:rgba(228,199,102,0.35); border-radius:4px;}
+
+  .brand{
+    border-bottom:1px solid rgba(228,199,102,0.25);
+    padding-bottom:20px;
+    margin-bottom:22px;
+  }
+  .brand .kicker{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--gold-light);
+  }
+  .brand h1{
+    color:#fff;
+    font-size:25px;
+    font-weight:600;
+    line-height:1.18;
+    margin-top:6px;
+  }
+  .brand .sub{
+    font-size:12.5px;
+    color:#aab7cc;
+    margin-top:8px;
+    font-style:italic;
+  }
+
+  .sidebar-note{
+    font-size:12.5px;
+    color:#c3cce0;
+    background:rgba(228,199,102,0.08);
+    border:1px solid rgba(228,199,102,0.22);
+    border-radius:8px;
+    padding:12px 14px;
+    margin-bottom:24px;
+    line-height:1.55;
+  }
+  .sidebar-note strong{color:var(--gold-light);}
+
+  nav.toc{font-size:13.5px;}
+  .toc-part{margin-top:18px;}
+  .toc-part-title{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--gold-light);
+    margin-bottom:6px;
+    opacity:0.9;
+  }
+  .toc-part ul{list-style:none; margin:0; padding:0;}
+  .toc-part li a{
+    display:flex;
+    gap:8px;
+    align-items:baseline;
+    text-decoration:none;
+    color:#cdd6e6;
+    padding:5px 8px;
+    border-radius:5px;
+    transition:background .15s ease, color .15s ease;
+  }
+  .toc-part li a:hover, .toc-part li a.active{
+    background:rgba(228,199,102,0.14);
+    color:#fff;
+  }
+  .toc-num{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--gold-light);
+    font-size:11px;
+    min-width:18px;
+  }
+
+  /* ---------- MAIN ---------- */
+  main{flex:1; min-width:0;}
+
+  .cover{
+    background:
+      radial-gradient(ellipse at top left, rgba(228,199,102,0.10), transparent 60%),
+      linear-gradient(160deg, var(--navy-deep), var(--navy) 70%);
+    color:#fff;
+    padding:88px 64px 64px;
+    position:relative;
+    overflow:hidden;
+  }
+  .cover::after{
+    content:"";
+    position:absolute;
+    right:-80px; top:-80px;
+    width:340px; height:340px;
+    border:1px solid rgba(228,199,102,0.18);
+    border-radius:50%;
+  }
+  .cover::before{
+    content:"";
+    position:absolute;
+    right:20px; top:40px;
+    width:220px; height:220px;
+    border:1px solid rgba(228,199,102,0.14);
+    border-radius:50%;
+  }
+  .cover .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    font-size:12.5px;
+    color:var(--gold-light);
+  }
+  .cover h1{
+    color:#fff;
+    font-size:clamp(38px, 5vw, 60px);
+    font-weight:700;
+    margin-top:14px;
+    line-height:1.08;
+    max-width:16ch;
+  }
+  .cover p.lede{
+    max-width:58ch;
+    color:#c3cce0;
+    font-size:16.5px;
+    margin-top:20px;
+    line-height:1.65;
+  }
+  .cover .covers-line{
+    margin-top:34px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:#9fb0cc;
+    line-height:1.9;
+    max-width:70ch;
+  }
+  .cover .covers-line b{color:var(--gold-light); font-weight:600;}
+
+  .model-callout{
+    margin-top:32px;
+    max-width:62ch;
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(228,199,102,0.30);
+    border-radius:10px;
+    padding:16px 20px;
+    font-size:14px;
+    color:#dbe2f0;
+    line-height:1.6;
+  }
+  .model-callout .label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--gold-light);
+    display:block;
+    margin-bottom:6px;
+  }
+
+  .legend{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:32px;
+  }
+  .legend span{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    padding:6px 12px;
+    border-radius:999px;
+    border:1px solid rgba(255,255,255,0.18);
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .legend .dot{width:8px; height:8px; border-radius:50%; display:inline-block;}
+
+  .content{
+    padding:56px 64px 120px;
+    max-width:920px;
+  }
+
+  .part-divider{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    margin:64px 0 28px;
+  }
+  .part-divider:first-of-type{margin-top:0;}
+  .part-divider .roman{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.18em;
+    color:#a5811d;
+    white-space:nowrap;
+  }
+  .part-divider .line{height:1px; background:var(--line); flex:1;}
+
+  section.entry{margin-bottom:56px; scroll-margin-top:24px;}
+
+  .entry-head{
+    display:flex;
+    gap:18px;
+    align-items:flex-start;
+    border-bottom:2px solid var(--navy);
+    padding-bottom:14px;
+    margin-bottom:20px;
+  }
+  .entry-num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:28px;
+    font-weight:600;
+    color:var(--gold);
+    line-height:1;
+    min-width:46px;
+  }
+  .entry-titles h2{font-size:23px; letter-spacing:0.01em;}
+  .entry-titles .tier{
+    font-size:12.5px;
+    font-style:italic;
+    color:var(--ink-soft);
+    margin-top:4px;
+  }
+
+  .module-tags{
+    margin-bottom:16px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .module-tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.04em;
+    background:var(--navy);
+    color:var(--gold-light);
+    padding:5px 10px;
+    border-radius:4px;
+  }
+
+  .entry p{margin:0 0 14px;}
+  .entry h4.sub{
+    font-family:'Source Sans 3', sans-serif;
+    font-weight:700;
+    font-size:14.5px;
+    color:var(--navy);
+    text-transform:uppercase;
+    letter-spacing:0.03em;
+    margin:22px 0 10px;
+  }
+
+  ol.steps{margin:0 0 18px; padding-left:0; list-style:none; counter-reset:step;}
+  ol.steps li{
+    counter-increment:step;
+    display:flex;
+    gap:12px;
+    padding:7px 0;
+    border-bottom:1px dashed var(--line);
+  }
+  ol.steps li:last-child{border-bottom:none;}
+  ol.steps li::before{
+    content:counter(step);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:#fff;
+    background:var(--navy-mid);
+    min-width:22px;
+    height:22px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    margin-top:1px;
+  }
+
+  ul.bullets{margin:0 0 18px; padding-left:0; list-style:none;}
+  ul.bullets li{padding-left:20px; position:relative; margin-bottom:8px;}
+  ul.bullets li::before{content:"▸"; position:absolute; left:0; color:var(--gold); font-size:13px;}
+
+  /* callout boxes */
+  .box{
+    border-left:4px solid;
+    border-radius:6px;
+    padding:14px 18px;
+    margin:0 0 16px;
+    font-size:14.5px;
+  }
+  .box .box-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    font-weight:600;
+    display:block;
+    margin-bottom:8px;
+  }
+  .box.formula{background:var(--formula-bg); border-color:var(--formula-line);}
+  .box.formula .box-label{color:var(--formula-line);}
+  .box.formula .eq{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:19px;
+    color:var(--navy);
+    font-weight:500;
+    letter-spacing:0.01em;
+    margin-bottom:8px;
+    line-height:1.5;
+  }
+  .box.formula .note{font-style:normal; color:var(--ink-soft); font-size:13px; font-family:'Source Sans 3', sans-serif;}
+
+  .box.tip{background:var(--tip-bg); border-color:var(--tip-line);}
+  .box.tip .box-label{color:var(--tip-line);}
+
+  .box.caution{background:var(--caution-bg); border-color:var(--caution-line);}
+  .box.caution .box-label{color:var(--caution-line);}
+
+  .box.example{background:var(--example-bg); border-color:var(--example-line);}
+  .box.example .box-label{color:var(--example-line);}
+  .box.example .eq{font-family:'IBM Plex Mono', monospace; font-size:13.5px; line-height:1.8;}
+
+  .box-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  @media(max-width:720px){.box-grid{grid-template-columns:1fr;}}
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:0 0 20px;
+    font-size:14px;
+    background:var(--paper-card);
+    border:1px solid var(--line);
+  }
+  th, td{text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top;}
+  thead th{
+    background:var(--navy);
+    color:#fff;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:0.03em;
+    text-transform:uppercase;
+    font-weight:500;
+  }
+  tbody tr:nth-child(even){background:#f7f8f4;}
+  tbody tr:last-child td{border-bottom:none;}
+  td code, p code{
+    font-family:'IBM Plex Mono', monospace;
+    background:#eef0e8;
+    padding:1px 5px;
+    border-radius:3px;
+    font-size:0.92em;
+  }
+
+  .nav-map{display:grid; grid-template-columns:repeat(2, 1fr); gap:10px; margin-bottom:20px;}
+  @media(max-width:640px){.nav-map{grid-template-columns:1fr;}}
+  .nav-card{
+    background:var(--paper-card);
+    border:1px solid var(--line);
+    border-left:4px solid var(--gold);
+    border-radius:6px;
+    padding:12px 14px;
+  }
+  .nav-card .btn{font-weight:700; color:var(--navy); font-size:14px;}
+  .nav-card .goesto{font-size:12.5px; color:var(--ink-soft); margin-top:3px; font-family:'IBM Plex Mono', monospace;}
+  .nav-card .tier-badge{
+    display:inline-block;
+    margin-top:8px;
+    font-size:10px;
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    padding:2px 8px;
+    border-radius:999px;
+  }
+  .tier-badge.Core{background:#e2ecff; color:#2447a6;}
+  .tier-badge.Extended{background:#e7f1e6; color:#3f7d4c;}
+  .tier-badge.Advanced{background:#faf1d6; color:#a5811d;}
+
+  .chart-wrap{
+    background:var(--paper-card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:20px 22px;
+    margin:0 0 20px;
+  }
+  .chart-wrap .chart-title{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:10px;
+  }
+  .chart-wrap svg{width:100%; height:auto; display:block;}
+  .chart-legend{display:flex; gap:18px; margin-top:10px; font-size:12.5px; color:var(--ink-soft); flex-wrap:wrap;}
+  .chart-legend .swatch{display:inline-block; width:14px; height:3px; margin-right:6px; vertical-align:middle;}
+
+  footer{
+    padding:40px 64px 70px;
+    color:var(--ink-soft);
+    font-size:13px;
+    border-top:1px solid var(--line);
+    font-family:'IBM Plex Mono', monospace;
+  }
+
+  .backtotop{
+    position:fixed;
+    bottom:26px;
+    right:26px;
+    background:var(--navy);
+    color:var(--gold-light);
+    border-radius:50%;
+    width:44px;
+    height:44px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-decoration:none;
+    font-size:18px;
+    box-shadow:0 6px 18px rgba(20,38,69,0.35);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .2s ease;
+    z-index:50;
+  }
+  .backtotop.show{opacity:1; pointer-events:auto;}
+
+  @media(max-width:900px){
+    .shell{flex-direction:column;}
+    .sidebar{position:relative; width:100%; height:auto; max-height:none;}
+    .content, .cover{padding-left:28px; padding-right:28px;}
+  }
+
+  ::selection{background:var(--gold-light); color:var(--navy-deep);}
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="kicker">User Guide</div>
+      <h1>Interest &amp; Investment Calculator</h1>
+      <div class="sub">A complete reference for every calculation module</div>
+    </div>
+
+    <div class="sidebar-note">
+      <strong>Note —</strong> an HTML-linked calculator model accompanies this spreadsheet tool. It mirrors the same functionality in the browser and can solve and graph most of the calculations described here.
+    </div>
+
+    <nav class="toc" id="toc">
+      <div class="toc-part">
+        <div class="toc-part-title">Part I — Getting Started</div>
+        <ul>
+          <li><a href="#s01"><span class="toc-num">01</span> Overview</a></li>
+          <li><a href="#s02"><span class="toc-num">02</span> Opening the Calculator</a></li>
+          <li><a href="#s03"><span class="toc-num">03</span> Navigation Map</a></li>
+        </ul>
+      </div>
+      <div class="toc-part">
+        <div class="toc-part-title">Part II — Core Functionality</div>
+        <ul>
+          <li><a href="#s04"><span class="toc-num">04</span> Interest Rate Conversions</a></li>
+          <li><a href="#s05"><span class="toc-num">05</span> Single Investments</a></li>
+          <li><a href="#s06"><span class="toc-num">06</span> Level Annuity</a></li>
+          <li><a href="#s07"><span class="toc-num">07</span> Increasing Annuity</a></li>
+        </ul>
+      </div>
+      <div class="toc-part">
+        <div class="toc-part-title">Part III — Extended Functionality</div>
+        <ul>
+          <li><a href="#s08"><span class="toc-num">08</span> Loan Amortization</a></li>
+          <li><a href="#s09"><span class="toc-num">09</span> Continuous / Force</a></li>
+          <li><a href="#s10"><span class="toc-num">10</span> Inflation Adjustment</a></li>
+        </ul>
+      </div>
+      <div class="toc-part">
+        <div class="toc-part-title">Part IV — Advanced Tools</div>
+        <ul>
+          <li><a href="#s11"><span class="toc-num">11</span> Variable Rate Solver</a></li>
+          <li><a href="#s12"><span class="toc-num">12</span> Multi-Investment</a></li>
+          <li><a href="#s13"><span class="toc-num">13</span> Phased Annuity</a></li>
+          <li><a href="#s14"><span class="toc-num">14</span> Retirement Planning</a></li>
+          <li><a href="#s15"><span class="toc-num">15</span> Sensitivity Analysis</a></li>
+        </ul>
+      </div>
+      <div class="toc-part">
+        <div class="toc-part-title">Part V — Reference</div>
+        <ul>
+          <li><a href="#s16"><span class="toc-num">16</span> Formula Guides</a></li>
+          <li><a href="#s17"><span class="toc-num">17</span> Graphs &amp; Visual Tools</a></li>
+          <li><a href="#s18"><span class="toc-num">18</span> Troubleshooting</a></li>
+          <li><a href="#s19"><span class="toc-num">19</span> Notation Reference</a></li>
+        </ul>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main>
+
+    <div class="cover">
+      <div class="eyebrow">User Guide</div>
+      <h1>Every calculation, one reference.</h1>
+      <p class="lede">A complete guide to every module in the interest and investment calculator — covering rate conversions, single investments, annuities, loans, and a set of advanced planning tools.</p>
+
+      <div class="covers-line">
+        <b>Covers</b> — Rate Conversions · Single Investments · Level &amp; Increasing Annuities · Loan Amortization · Force of Interest · Inflation · Variable Rate Chains · Multi-Investment FV/PV · Phased Annuities · Retirement Planning · Sensitivity Analysis
+      </div>
+
+      <div class="model-callout">
+        <span class="label">Companion model</span>
+        An HTML-linked calculator model accompanies the spreadsheet tool. Built to mirror its structure, it can solve and graph most of the same financial calculations directly in the browser — useful for quick checks or for exploring a scenario visually before entering it into the full workbook.
+      </div>
+
+      <div class="legend">
+        <span><span class="dot" style="background:var(--formula-line)"></span>Formula — key equations</span>
+        <span><span class="dot" style="background:var(--tip-line)"></span>Tip — helpful shortcuts</span>
+        <span><span class="dot" style="background:var(--caution-line)"></span>Caution — common pitfalls</span>
+        <span><span class="dot" style="background:var(--example-line)"></span>Example — worked answers</span>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- PART I -->
+      <div class="part-divider"><span class="roman">Part I — Getting Started</span><span class="line"></span></div>
+
+      <section class="entry" id="s01">
+        <div class="entry-head">
+          <div class="entry-num">01</div>
+          <div class="entry-titles">
+            <h2>Overview</h2>
+            <div class="tier">What this calculator covers, and how this guide is organised</div>
+          </div>
+        </div>
+        <p>This calculator handles the full range of interest and investment calculations used in financial mathematics — interest rate conversions, single investments, level and increasing annuities, loan amortization, and continuous interest — alongside a set of advanced planning tools covering variable-rate chains, multi-investment portfolios, phased annuities, retirement planning, and sensitivity analysis.</p>
+        <h4 class="sub">How this guide is structured</h4>
+        <ul class="bullets">
+          <li><strong>Part II — Core Functionality:</strong> the four fundamental calculation types (rate conversions, single investments, level annuities, increasing annuities).</li>
+          <li><strong>Part III — Extended Functionality:</strong> loan amortization, continuous interest, and inflation adjustment.</li>
+          <li><strong>Part IV — Advanced Tools:</strong> five planning tools — variable rate chains, multi-investment combinations, phased annuities, retirement planning, and sensitivity analysis.</li>
+          <li><strong>Part V — Reference:</strong> formula guides, a graph index, a troubleshooting table, and a full notation glossary.</li>
+        </ul>
+        <div class="box tip">
+          <span class="box-label">Tip</span>
+          Each section opens with a gold module tag — e.g. <code>VARIABLE RATE SOLVER</code> — telling you exactly which module to open before following the steps.
+        </div>
+      </section>
+
+      <section class="entry" id="s02">
+        <div class="entry-head">
+          <div class="entry-num">02</div>
+          <div class="entry-titles">
+            <h2>Opening the Calculator</h2>
+            <div class="tier">System requirements and first-run setup</div>
+          </div>
+        </div>
+        <h4 class="sub">System requirements</h4>
+        <p>Microsoft Excel 2016 or later, on Windows, with macros enabled. The calculator relies on VBA for dropdown-driven solve-for logic across most modules.</p>
+        <h4 class="sub">First-run checklist</h4>
+        <ol class="steps">
+          <li>Open the calculator workbook.</li>
+          <li>If a security bar appears, click Enable Content — macros must be on for dropdowns and solve-for logic to work.</li>
+          <li>You will land on the HOME screen. Every module is reachable from here.</li>
+          <li>Avoid renaming tabs or moving cells — this breaks internal cross-references.</li>
+        </ol>
+        <div class="box-grid">
+          <div class="box caution">
+            <span class="box-label">Caution</span>
+            Macros must be <strong>enabled</strong>. Without this, dropdown menus and solve-for functions will not respond.
+          </div>
+          <div class="box tip">
+            <span class="box-label">Tip</span>
+            Keep a backup copy before experimenting. Save As and keep the <code>.xlsm</code> format so macros are preserved.
+          </div>
+        </div>
+      </section>
+
+      <section class="entry" id="s03">
+        <div class="entry-head">
+          <div class="entry-num">03</div>
+          <div class="entry-titles">
+            <h2>Navigation Map</h2>
+            <div class="tier">One click from any module back to the start</div>
+          </div>
+        </div>
+        <p>The HOME screen contains clickable buttons that jump straight to each module. The map below is the same list, organised by functionality tier.</p>
+        <div class="nav-map">
+          <div class="nav-card"><div class="btn">Interest Rate Converter</div><div class="goesto">→ Formula Guide / Rate Conversion</div><span class="tier-badge Core">Core</span></div>
+          <div class="nav-card"><div class="btn">Single Investment (PV/AV)</div><div class="goesto">→ Single Investment</div><span class="tier-badge Core">Core</span></div>
+          <div class="nav-card"><div class="btn">Level Annuity</div><div class="goesto">→ Level Annuity / Annuity Solver</div><span class="tier-badge Core">Core</span></div>
+          <div class="nav-card"><div class="btn">Increasing Annuity</div><div class="goesto">→ Increasing Annuity</div><span class="tier-badge Core">Core</span></div>
+          <div class="nav-card"><div class="btn">Loan Calculator</div><div class="goesto">→ Loan Calculator + Amortization Table</div><span class="tier-badge Extended">Extended</span></div>
+          <div class="nav-card"><div class="btn">Continuous / Force of Interest</div><div class="goesto">→ Continuous Interest</div><span class="tier-badge Extended">Extended</span></div>
+          <div class="nav-card"><div class="btn">Variable Rate Solver</div><div class="goesto">→ Variable Rate Solver</div><span class="tier-badge Advanced">Advanced</span></div>
+          <div class="nav-card"><div class="btn">Multi-Investment Calculator</div><div class="goesto">→ Multi-Investment Calculator</div><span class="tier-badge Advanced">Advanced</span></div>
+          <div class="nav-card"><div class="btn">Phased Annuity</div><div class="goesto">→ Phased Annuity</div><span class="tier-badge Advanced">Advanced</span></div>
+          <div class="nav-card"><div class="btn">Retirement Planning</div><div class="goesto">→ Retirement Calculator</div><span class="tier-badge Advanced">Advanced</span></div>
+          <div class="nav-card"><div class="btn">Sensitivity Analysis</div><div class="goesto">→ Sensitivity Analysis</div><span class="tier-badge Advanced">Advanced</span></div>
+        </div>
+        <div class="box tip">
+          <span class="box-label">Tip</span>
+          Each module cluster (Single Investment, Annuity, Loan, Continuous, Increasing Annuity) has its own back button to return to the main HOME screen.
+        </div>
+      </section>
+
+      <!-- PART II -->
+      <div class="part-divider"><span class="roman">Part II — Core Functionality</span><span class="line"></span></div>
+
+      <section class="entry" id="s04">
+        <div class="entry-head">
+          <div class="entry-num">04</div>
+          <div class="entry-titles">
+            <h2>Interest Rate Conversions</h2>
+            <div class="tier">Core Functionality</div>
+          </div>
+        </div>
+        <div class="module-tags"><span class="module-tag">Rate Converter</span><span class="module-tag">Formula Guide</span></div>
+        <p>Use this module whenever you are given one type of interest rate and need to find another. Every conversion passes through the Effective Annual Rate (EAR) as the common intermediate step — simple, nominal, effective periodic, and force of interest are all derived from it.</p>
+        <h4 class="sub">Step-by-step</h4>
+        <ol class="steps">
+          <li>Open the Rate Converter module.</li>
+          <li>In the Interest Rate field, enter your given rate as a decimal (12.22% → 0.1222).</li>
+          <li>Set the Given Compounding Period (m) — how many times the given rate compounds per year.</li>
+          <li>Use the Given Rate Type selector: Nominal, Effective Periodic, Effective Annual, or Force of Interest.</li>
+          <li>Use the Required Rate Type selector to choose your target.</li>
+          <li>Enter the Required Compounding Period if your answer needs a specific frequency.</li>
+          <li>Read the Result — Force of Interest (δ) and EAR are always shown as additional outputs.</li>
+        </ol>
+        <table>
+          <thead><tr><th>Rate type</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td>Nominal, i<sup>(m)</sup></td><td>Quoted per year, compounded m times. E.g. 12% p.a. compounded monthly = i<sup>(12)</sup>, m = 12.</td></tr>
+            <tr><td>Effective periodic, i<sup>(m)</sup>/m</td><td>The actual rate per compounding period. Used directly in annuity formulas.</td></tr>
+            <tr><td>Effective annual (EAR)</td><td>True annual growth rate, the master reference rate for all conversions.</td></tr>
+            <tr><td>Force of interest, δ</td><td>Continuous compounding rate, δ = ln(1 + i).</td></tr>
+          </tbody>
+        </table>
+        <div class="box formula">
+          <span class="box-label">Formula</span>
+          <div class="eq">EAR = (1 + i / m)<sup>m</sup> − 1</div>
+          <div class="note">i = nominal rate, m = compounding periods per year</div>
+        </div>
+        <div class="box example">
+          <span class="box-label">Worked Example — Semi-annual nominal → EAR → force of interest</span>
+          Given: i<sup>(2)</sup> = 12.22% → 0.1222, m = 2<br>
+          EAR = (1 + 0.1222/2)² − 1 = 12.594% p.a.<br>
+          δ = ln(1 + 0.12594) = 0.11861 = 11.861% p.a.
+        </div>
+
+        <h4 class="sub">Nominal rate vs. force of interest</h4>
+        <p>Nominal and continuous compounding are often confused because they use the same quoted annual rate. In fact, at the same rate value, continuous compounding always accumulates slightly faster, since it compounds infinitely often rather than at fixed intervals. The chart below compares R1 invested for 20 years at a quoted rate of 10% p.a. — compounded monthly under the nominal convention, versus compounded continuously under the force of interest.</p>
+        <div class="chart-wrap">
+          <div class="chart-title">Growth of R1 at a quoted rate of 10% p.a. — monthly compounding vs. continuous compounding</div>
+          <svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg">
+            <line x1="60" y1="260" x2="600" y2="260" stroke="#c7ccc0" stroke-width="1"/>
+            <line x1="60" y1="40" x2="60" y2="260" stroke="#c7ccc0" stroke-width="1"/>
+            <line x1="60" y1="205" x2="600" y2="205" stroke="#e8eae2" stroke-width="1"/>
+            <line x1="60" y1="150" x2="600" y2="150" stroke="#e8eae2" stroke-width="1"/>
+            <line x1="60" y1="95" x2="600" y2="95" stroke="#e8eae2" stroke-width="1"/>
+            <text x="52" y="264" font-size="10.5" fill="#4a5568" text-anchor="end" font-family="IBM Plex Mono, monospace">1.0</text>
+            <text x="52" y="209" font-size="10.5" fill="#4a5568" text-anchor="end" font-family="IBM Plex Mono, monospace">2.6</text>
+            <text x="52" y="154" font-size="10.5" fill="#4a5568" text-anchor="end" font-family="IBM Plex Mono, monospace">4.3</text>
+            <text x="52" y="99" font-size="10.5" fill="#4a5568" text-anchor="end" font-family="IBM Plex Mono, monospace">5.9</text>
+            <text x="52" y="46" font-size="10.5" fill="#4a5568" text-anchor="end" font-family="IBM Plex Mono, monospace">7.5</text>
+            <text x="60" y="278" font-size="10.5" fill="#4a5568" text-anchor="middle" font-family="IBM Plex Mono, monospace">0</text>
+            <text x="195" y="278" font-size="10.5" fill="#4a5568" text-anchor="middle" font-family="IBM Plex Mono, monospace">5</text>
+            <text x="330" y="278" font-size="10.5" fill="#4a5568" text-anchor="middle" font-family="IBM Plex Mono, monospace">10</text>
+            <text x="465" y="278" font-size="10.5" fill="#4a5568" text-anchor="middle" font-family="IBM Plex Mono, monospace">15</text>
+            <text x="600" y="278" font-size="10.5" fill="#4a5568" text-anchor="middle" font-family="IBM Plex Mono, monospace">20</text>
+            <text x="330" y="294" font-size="11" fill="#4a5568" text-anchor="middle" font-family="Source Sans 3, sans-serif">Years</text>
+            <polyline fill="none" stroke="#c9a227" stroke-width="2.5" stroke-dasharray="6,4" points="60.0,260.0 73.5,258.3 87.0,256.5 100.5,254.5 114.0,252.5 127.5,250.4 141.0,248.2 154.5,245.9 168.0,243.4 181.5,240.9 195.0,238.2 208.5,235.3 222.0,232.3 235.5,229.2 249.0,225.9 262.5,222.4 276.0,218.8 289.5,214.9 303.0,210.9 316.5,206.7 330.0,202.2 343.5,197.5 357.0,192.6 370.5,187.5 384.0,182.0 397.5,176.3 411.0,170.3 424.5,164.0 438.0,157.4 451.5,150.4 465.0,143.1 478.5,135.4 492.0,127.3 505.5,118.8 519.0,109.9 532.5,100.5 546.0,90.6 559.5,80.2 573.0,69.3 586.5,57.9 600.0,45.8"/>
+            <polyline fill="none" stroke="#35507e" stroke-width="2.5" points="60.0,260.0 73.5,258.3 87.0,256.4 100.5,254.5 114.0,252.5 127.5,250.4 141.0,248.2 154.5,245.8 168.0,243.4 181.5,240.8 195.0,238.0 208.5,235.2 222.0,232.2 235.5,229.0 249.0,225.7 262.5,222.2 276.0,218.5 289.5,214.7 303.0,210.6 316.5,206.3 330.0,201.8 343.5,197.1 357.0,192.2 370.5,187.0 384.0,181.5 397.5,175.7 411.0,169.7 424.5,163.3 438.0,156.6 451.5,149.6 465.0,142.2 478.5,134.4 492.0,126.2 505.5,117.6 519.0,108.6 532.5,99.1 546.0,89.1 559.5,78.6 573.0,67.6 586.5,56.0 600.0,43.8"/>
+          </svg>
+          <div class="chart-legend">
+            <span><span class="swatch" style="background:#35507e"></span>Force of interest — A = e<sup>δt</sup></span>
+            <span><span class="swatch" style="background:#c9a227; background-image:repeating-linear-gradient(90deg,#c9a227 0 4px,transparent 4px 8px)"></span>Nominal, compounded monthly — A = (1 + i/12)<sup>12t</sup></span>
+          </div>
+        </div>
+        <div class="box caution">
+          <span class="box-label">Caution</span>
+          Always enter rates as decimals (0.08, not 8). The percentage display exists purely for readability — the decimal is what every formula uses internally.
+        </div>
+      </section>
+
+      <section class="entry" id="s05">
+        <div class="entry-head">
+          <div class="entry-num">05</div>
+          <div class="entry-titles">
+            <h2>PV &amp; AV of Single Investments</h2>
+            <div class="tier">Core Functionality</div>
+          </div>
+        </div>
+        <div class="module-tags"><span class="module-tag">Single Investment</span><span class="module-tag">Growth Chart</span></div>
+        <p>A single investment is a once-off lump sum placed at time 0. Use this module to find how much it grows to (accumulated value) or what a future amount is worth today (present value), under either compound or simple interest.</p>
+        <h4 class="sub">Step-by-step</h4>
+        <ol class="steps">
+          <li>Open the Single Investment module. Set the Interest Method to match your given rate type.</li>
+          <li>Set What to Calculate to your target — PV, FV, interest rate, or term.</li>
+          <li>Enter Present Value and/or Future Value.</li>
+          <li>Enter Term (years) and Compounding Periods, m.</li>
+          <li>Read the Result. Interest Earned (AV − PV) is shown automatically.</li>
+          <li>Open the growth chart to visualise the curve.</li>
+        </ol>
+        <div class="box-grid">
+          <div class="box formula">
+            <span class="box-label">Formula</span>
+            <div class="eq">A = P(1 + i)<sup>n</sup><br>PV = FV / (1 + i)<sup>n</sup></div>
+            <div class="note">P = principal, i = effective periodic rate, n = total periods</div>
+          </div>
+          <div class="box formula">
+            <span class="box-label">Formula</span>
+            <div class="eq">A = P(1 + r · n)</div>
+            <div class="note">r = simple interest rate, n = years (not periods)</div>
+          </div>
+        </div>
+        <div class="box example">
+          <span class="box-label">Worked Example — Compound growth</span>
+          R5 000 at 8% p.a. for 3 years: A = 5000 × (1.08)³ = R6 298.56
+        </div>
+        <div class="box tip">
+          <span class="box-label">Tip</span>
+          For solving n or r given PV and FV, use the Lump Sum block in the Annuity Solver module.
+        </div>
+      </section>
+
+      <section class="entry" id="s06">
+        <div class="entry-head">
+          <div class="entry-num">06</div>
+          <div class="entry-titles">
+            <h2>Level (Constant) Annuity Calculator</h2>
+            <div class="tier">Core Functionality</div>
+          </div>
+        </div>
+        <div class="module-tags"><span class="module-tag">Level Annuity</span><span class="module-tag">Annuity Solver</span><span class="module-tag">Annuity Graphs</span></div>
+        <p>A level annuity is a series of equal periodic payments. Use this module whenever payments stay the same each period — savings plans, standard loan repayments, and similar problems.</p>
+        <h4 class="sub">Key concepts</h4>
+        <ul class="bullets">
+          <li><strong>Arrears (ordinary annuity):</strong> payments occur at the end of each period — i.e. loans and savings plans.</li>
+          <li><strong>Advance (annuity-due):</strong> payments occur at the beginning of each period — i.e. rent, insurance premiums.</li>
+          <li>AV<sub>advance</sub> = AV<sub>arrears</sub> × (1+i) &nbsp;|&nbsp; PV<sub>advance</sub> = PV<sub>arrears</sub> × (1+i)</li>
+        </ul>
+        <h4 class="sub">Step-by-step — Annuity Solver</h4>
+        <ol class="steps">
+          <li>Enter Nominal Rate (r), Payments per Year (p), Number of Years (n), and Payment per Period (X).</li>
+          <li>Also enter FV and/or PV if known (needed for solving X, n, or r).</li>
+          <li>Set Payment Type: Arrears or Advance.</li>
+          <li>Set Interest Type: Nominal or Effective Periodic.</li>
+          <li>Set Solve For to the variable you want.</li>
+          <li>Read the Answer — it updates live based on your settings.</li>
+          <li>Scroll down to see all 21 calculation combinations across the four sections.</li>
+        </ol>
+        <table>
+          <thead><tr><th>Solve for</th><th>Formula (arrears)</th><th>Required inputs</th></tr></thead>
+          <tbody>
+            <tr><td>AV (FV)</td><td>X · [(1+i)<sup>n</sup> − 1] / i</td><td>X, r, p, n</td></tr>
+            <tr><td>PV</td><td>X · [1 − (1+i)<sup>−n</sup>] / i</td><td>X, r, p, n</td></tr>
+            <tr><td>Payment X from AV</td><td>AV · i / [(1+i)<sup>n</sup> − 1]</td><td>AV, r, p, n</td></tr>
+            <tr><td>Payment X from PV</td><td>PV · i / [1 − (1+i)<sup>−n</sup>]</td><td>PV, r, p, n</td></tr>
+            <tr><td>Term n from AV</td><td>ln(AV·i/X + 1) / [p · ln(1+i)]</td><td>AV, X, r, p</td></tr>
+            <tr><td>Term n from PV</td><td>−ln(1 − PV·i/X) / [p · ln(1+i)]</td><td>PV, X, r, p</td></tr>
+            <tr><td>Rate i (either)</td><td>Solved iteratively</td><td>AV or PV, X, n, p</td></tr>
+          </tbody>
+        </table>
+        <div class="box caution">
+          <span class="box-label">Caution</span>
+          n in the formula = total periods (n × p), not years. Check the derived "total periods" figure to confirm.
+        </div>
+      </section>
+
+      <section class="entry" id="s07">
+        <div class="entry-head">
+          <div class="entry-num">07</div>
+          <div class="entry-titles">
+            <h2>Increasing Annuity Calculator</h2>
+            <div class="tier">Core Functionality</div>
+          </div>
+        </div>
+        <div class="module-tags"><span class="module-tag">Increasing Annuity</span></div>
+        <p>Use this module when annuity payments increase by a fixed rate g every k periods. Two parallel calculators let you run two scenarios side by side.</p>
+        <h4 class="sub">Annuity types</h4>
+        <ul class="bullets">
+          <li><strong>Every next period:</strong> the payment increases every single period (k=1) — the simplest increasing annuity.</li>
+          <li><strong>Every k periods:</strong> the payment increases every k periods (e.g. every 4 quarters = annually for quarterly payments) — requires a group-factor calculation.</li>
+        </ul>
+        <h4 class="sub">Step-by-step</h4>
+        <ol class="steps">
+          <li>Open the Increasing Annuity module.</li>
+          <li>Choose Annuity Type: Every Next Period or Every k Periods.</li>
+          <li>Choose Solve For: Future Value, Present Value, or Payment X.</li>
+          <li>Enter Nominal Rate r (decimal), Compounding periods/year m, Payment frequency/year p.</li>
+          <li>Enter First Payment X, the initial payment, before any growth.</li>
+          <li>Enter Number of Years n.</li>
+          <li>If Every k Periods: also enter k (periods per group) and Growth rate g per group.</li>
+          <li>Set Payment Timing: Arrears or Advance.</li>
+          <li>Read the Answer — all intermediate calculations are shown below it.</li>
+        </ol>
+        <div class="box-grid">
+          <div class="box formula">
+            <span class="box-label">Formula</span>
+            <div class="eq">AV = X · [(1+i)<sup>n</sup> − (1+j)<sup>n</sup>] / (i − j)</div>
+            <div class="note">i = eff. periodic rate, j = growth rate per period, n = total periods, X = first payment</div>
+          </div>
+          <div class="box formula">
+            <span class="box-label">Formula</span>
+            <div class="eq">Real value = Nominal / (1 + f)<sup>n</sup></div>
+            <div class="note">f = annual inflation rate</div>
+          </div>
+        </div>
+        <div class="box tip">
+          <span class="box-label">Tip</span>
+          The calculation details block shows AV and PV for both Arrears and Advance, for both annuities.
+        </div>
+      </section>
+
+      <!-- PART III -->
+      <div class="part-divider"><span class="roman">Part III — Extended Functionality</span><span class="line"></span></div>
+
+      <section class="entry" id="s08">
+        <div class="entry-head">
+          <div class="entry-num">08</div>
+          <div class="entry-titles">
+            <h2>Loan Amortization &amp; Interest/Capital Split</h2>
+            <div class="tier">Extended Functionality</div>
+          </div>
+        </div>
+        <div class="module-tags"><span class="module-tag">Loan Calculator</span><span class="module-tag">Amortization Table</span><span class="module-tag">Amortization Graphs</span></div>
+        <p>Use this module for any loan or bond problem. It calculates the periodic payment, builds a full amortization table showing the interest/capital split for every payment, and can isolate total interest or capital repaid over any range of payments.</p>
+        <h4 class="sub">Step-by-step</h4>
+        <ol class="steps">
+          <li>Open the Loan Calculator.</li>
+          <li>Enter Loan Amount (P).</li>
+          <li>Enter Annual Interest Rate as a decimal (e.g. 0.0611 for 6.11%).</li>
+          <li>Enter Payments per Year (m): 12 for monthly, 4 for quarterly, etc.</li>
+          <li>Enter Number of Years (n).</li>
+          <li>If the payment amount is known, enter it in Payment (X); leave 0 if solving for X.</li>
+          <li>Set Payment Type: Arrears or Advance.</li>
+          <li>Set Interest Type: use Effective Annual for standard loan products.</li>
+          <li>Set Solve For to what you need (Payment X, PV, Total Interest, Interest in Term, etc.).</li>
+          <li>For term analysis, enter T1 (first period) and T2 (last period).</li>
+          <li>If applicable, enter an Extra Payment (lump sum) to model early repayment.</li>
+        </ol>
+        <table>
+          <thead><tr><th>Solve for option</th><th>What it calculates</th></tr></thead>
+          <tbody>
+            <tr><td>Payment X</td><td>Periodic repayment amount</td></tr>
+            <tr><td>Present Value (PV)</td><td>Loan amount given payments, rate, n</td></tr>
+            <tr><td>Future Value (FV)</td><td>Outstanding balance at a future date</td></tr>
+            <tr><td>Interest in Term [T1–T2]</td><td>Total interest paid between periods T1 and T2</td></tr>
+            <tr><td>Capital in Term [T1–T2]</td><td>Total principal repaid between T1 and T2</td></tr>
+            <tr><td>Total Interest</td><td>All interest paid over the full loan term</td></tr>
+          </tbody>
+        </table>
+        <h4 class="sub">Reading the amortization table</h4>
+        <ul class="bullets">
+          <li><strong>Balance @ start:</strong> outstanding balance at the beginning of the period.</li>
+          <li><strong>Interest</strong> = Balance<sub>(t−1)</sub> × effective periodic rate.</li>
+          <li><strong>Payment:</strong> the fixed payment X (adjusted if an extra payment was entered).</li>
+          <li><strong>Capital</strong> = Payment − Interest — the amount reducing the balance.</li>
+          <li><strong>Balance @ end</strong> = Balance @ start − Capital.</li>
+        </ul>
+      </section>
+
+      <section class="entry" id="s09">
+        <div class="entry-head">
+          <div class="entry-num">09</div>
+          <div class="entry-titles">
+            <h2>Continuous Interest &amp; Force of Interest</h2>
+            <div class="tier">Extended Functionality</div>
+          </div>
+        </div>
+        <div class="module-tags"><span class="module-tag">Continuous Interest</span><span class="module-tag">Growth Graphs</span></div>
+        <p>Use this module for problems involving the force of interest (δ) or continuous compounding — the limiting case as the compounding frequency m approaches infinity.</p>
+        <h4 class="sub">Step-by-step</h4>
+        <ol class="steps">
+          <li>Open the Continuous Interest module. Enter Present Value, Future Value, Term n, and Given Interest Rate.</li>
+          <li>Set Given Rate Type: Force of Interest (δ), Nominal, or Effective Periodic.</li>
+          <li>Set Solve For — Single Investment: choose FV, PV, Interest Earned, n, or δ.</li>
+          <li>For continuous annuities: set Solve For — Continuous Annuity: choose FV, PV, or Payment X.</li>
+          <li>Read the result and the summary columns alongside it.</li>
+        </ol>
+        <div class="box-grid">
+          <div class="box formula">
+            <span class="box-label">Formula</span>
+            <div class="eq">A = Pe<sup>δn</sup><br>P = Ae<sup>−δn</sup></div>
+            <div class="note">e ≈ 2.71828, δ = force of interest, n = years</div>
+          </div>
+          <div class="box formula">
+            <span class="box-label">Formula</span>
+            <div class="eq">AV = X(e<sup>δn</sup> − 1)/δ<br>PV = X(1 − e<sup>−δn</sup>)/δ</div>
+            <div class="note">X = payment rate per year, continuous stream</div>
+          </div>
+        </div>
+        <div class="box tip">
+          <span class="box-label">Tip</span>
+          The rate conversion block at the bottom of this module converts force of interest to any other rate type — enter δ as the given rate and pick your target.
+        </div>
+      </section>
+
+      <section class="entry" id="s10">
+        <div class="entry-head">
+          <div class="entry-num">10</div>
+          <div class="entry-titles">
+            <h2>Inflation Adjustment</h2>
+            <div class="tier">Extended Functionality</div>
+          </div>
+        </div>
+        <div class="module-tags"><span class="module-tag">Inflation Adjustment</span></div>
+        <p>Use this block to find the real (inflation-adjusted) value of a nominal amount.</p>
+        <h4 class="sub">Step-by-step</h4>
+        <ol class="steps">
+          <li>Enter the nominal Amount.</li>
+          <li>Enter Inflation rate f p.a. as a decimal.</li>
+          <li>Enter number of Years.</li>
+          <li>Read the inflation-adjusted value.</li>
+        </ol>
+        <div class="box formula">
+          <span class="box-label">Formula</span>
+          <div class="eq">Real value = Nominal / (1 + f)<sup>n</sup></div>
+          <div class="note">Removes inflation from a future amount to express it in today's money</div>
+        </div>
+      </section>
+
+      <!-- PART IV -->
+      <div class="part-divider"><span class="roman">Part IV — Advanced Tools</span><span class="line"></span></div>
+
+      <section class="entry" id="s11">
+        <div class="entry-head">
+          <div class="entry-num">11</div>
+          <div class="entry-titles">
+            <h2>Variable Rate Solver</h2>
+            <div class="tier">Advanced Tool</div>
+          </div>
+        </div>
+        <div class="module-tags"><span class="module-tag">Variable Rate Solver</span></div>
+        <p>Accumulates an initial capital C through up to six consecutive stages, each with its own rate, rate type, and duration — built for problems where the rate changes mid-investment. A second block solves for one unknown rate when the overall EAR (or total AV) is already known.</p>
+        <h4 class="sub">Step-by-step — chaining known rates</h4>
+        <ol class="steps">
+          <li>Enter the Initial Capital C.</li>
+          <li>For each stage used, enter its Rate Value (decimal), Rate Type, Compounding m (if nominal), and Duration n in years.</li>
+          <li>Leave unused stage rows completely blank — they are skipped automatically.</li>
+          <li>Read Final Accumulated Value (AV) and Total Investment Term.</li>
+          <li>Equivalent EAR, i(12)/12, and i(12) are also derived automatically for cross-checking.</li>
+        </ol>
+        <table>
+          <thead><tr><th>Rate type</th><th>Growth factor for that stage</th></tr></thead>
+          <tbody>
+            <tr><td>Nominal, i<sup>(m)</sup></td><td>(1 + r/m)<sup>mn</sup></td></tr>
+            <tr><td>Effective annual (EAR)</td><td>(1 + r)<sup>n</sup></td></tr>
+            <tr><td>Effective periodic, i<sup>(p)</sup>/p</td><td>(1 + r)<sup>mn</sup> — the rate's own frequency goes in the m column</td></tr>
+            <tr><td>Force of interest, δ</td><td>e<sup>rn</sup></td></tr>
+          </tbody>
+        </table>
+        <div class="box formula">
+          <span class="box-label">Formula</span>
+          <div class="eq">AV = C · GF₁ · GF₂ · ... · GFₙ</div>
+          <div class="note">GFᵢ = growth factor of stage i; every populated stage is multiplied automatically</div>
+        </div>
+        <div class="box example">
+          <span class="box-label">Worked Example — Two-stage chain</span>
+          Stage 1: i(4)=6.5% nominal, n=0.5 yrs → GF=(1+0.065/4)^(4×0.5)=1.032764<br>
+          Stage 2: i(2)/2=2.25% eff. periodic, n=1.5 yrs → GF=(1.0225)^(2×1.5)=1.069030<br>
+          Combined over 2 years → equivalent monthly i(12)/12 ≈ 0.4133%
+        </div>
+
+        <h4 class="sub">Balance growth through a variable-rate chain</h4>
+        <p>The chart below illustrates a three-stage investment of an initial R100 000, showing how the balance compounds at a different rate in each stage. Stage 1 runs for six months at a nominal quarterly rate of 6.5%; Stage 2 runs for 1.5 years at an effective periodic rate of 2.25%; Stage 3 runs for one year at a nominal monthly rate of 8%.</p>
+        <div class="chart-wrap">
+          <div class="chart-title">Investment balance across three interest-rate stages</div>
+          <svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg">
+            <line x1="60" y1="260" x2="600" y2="260" stroke="#c7ccc0" stroke-width="1"/>
+            <line x1="60" y1="40" x2="60" y2="260" stroke="#c7ccc0" stroke-width="1"/>
+            <line x1="60" y1="205" x2="600" y2="205" stroke="#e8eae2" stroke-width="1"/>
+            <line x1="60" y1="150" x2="600" y2="150" stroke="#e8eae2" stroke-width="1"/>
+            <line x1="60" y1="95" x2="600" y2="95" stroke="#e8eae2" stroke-width="1"/>
+            <text x="52" y="264" font-size="10.5" fill="#4a5568" text-anchor="end" font-family="IBM Plex Mono, monospace">R100k</text>
+            <text x="52" y="209" font-size="10.5" fill="#4a5568" text-anchor="end" font-family="IBM Plex Mono, monospace">R105k</text>
+            <text x="52" y="154" font-size="10.5" fill="#4a5568" text-anchor="end" font-family="IBM Plex Mono, monospace">R110k</text>
+            <text x="52" y="99" font-size="10.5" fill="#4a5568" text-anchor="end" font-family="IBM Plex Mono, monospace">R115k</text>
+            <text x="52" y="46" font-size="10.5" fill="#4a5568" text-anchor="end" font-family="IBM Plex Mono, monospace">R120k</text>
+            <text x="60" y="278" font-size="10.5" fill="#4a5568" text-anchor="middle" font-family="IBM Plex Mono, monospace">0</text>
+            <text x="150" y="278" font-size="10.5" fill="#4a5568" text-anchor="middle" font-family="IBM Plex Mono, monospace">0.5</text>
+            <text x="420" y="278" font-size="10.5" fill="#4a5568" text-anchor="middle" font-family="IBM Plex Mono, monospace">2.0</text>
+            <text x="600" y="278" font-size="10.5" fill="#4a5568" text-anchor="middle" font-family="IBM Plex Mono, monospace">3.0</text>
+            <text x="330" y="294" font-size="11" fill="#4a5568" text-anchor="middle" font-family="Source Sans 3, sans-serif">Years</text>
+
+            <line x1="150" y1="40" x2="150" y2="260" stroke="#dcdfd6" stroke-width="1" stroke-dasharray="3,3"/>
+            <line x1="420" y1="40" x2="420" y2="260" stroke="#dcdfd6" stroke-width="1" stroke-dasharray="3,3"/>
+
+            <text x="105" y="52" font-size="10" fill="#a5811d" text-anchor="middle" font-family="IBM Plex Mono, monospace">STAGE 1</text>
+            <text x="285" y="52" font-size="10" fill="#3f7d4c" text-anchor="middle" font-family="IBM Plex Mono, monospace">STAGE 2</text>
+            <text x="510" y="52" font-size="10" fill="#35507e" text-anchor="middle" font-family="IBM Plex Mono, monospace">STAGE 3</text>
+
+            <polyline fill="none" stroke="#c9a227" stroke-width="2.5" points="60.0,260.0 69.0,256.4 78.0,252.7 87.0,249.1 96.0,245.4 105.0,241.7 114.0,238.0 123.0,234.3 132.0,230.6 141.0,226.9 150.0,223.2"/>
+            <polyline fill="none" stroke="#3f7d4c" stroke-width="2.5" points="150.0,223.2 168.0,218.0 186.0,212.8 204.0,207.6 222.0,202.3 240.0,197.0 258.0,191.7 276.0,186.4 294.0,181.1 312.0,175.7 330.0,170.3 348.0,164.9 366.0,159.5 384.0,154.0 402.0,148.5 420.0,143.0"/>
+            <polyline fill="none" stroke="#35507e" stroke-width="2.5" points="420.0,143.0 438.0,133.1 456.0,123.1 474.0,113.0 492.0,102.8 510.0,92.5 528.0,82.2 546.0,71.8 564.0,61.3 582.0,50.7 600.0,40.0"/>
+
+            <circle cx="150" cy="223.2" r="3.5" fill="#1b2436"/>
+            <circle cx="420" cy="143.0" r="3.5" fill="#1b2436"/>
+            <circle cx="600" cy="40.0" r="3.5" fill="#1b2436"/>
+          </svg>
+          <div class="chart-legend">
+            <span><span class="swatch" style="background:#c9a227"></span>Stage 1 — R100 000 → R103 276</span>
+            <span><span class="swatch" style="background:#3f7d4c"></span>Stage 2 — R103 276 → R110 406</span>
+            <span><span class="swatch" style="background:#35507e"></span>Stage 3 — R110 406 → R119 569</span>
+          </div>
+        </div>
+
+        <h4 class="sub">Solving for an unknown rate</h4>
+        <p>Fill in every known stage in the main table; leave the unknown stage blank. Then use the "Solve for Unknown Rate" block: enter the total investment term n, the known overall EAR (or total AV), the unknown stage's duration and rate type, and the calculator backs out the missing rate.</p>
+        <div class="box example">
+          <span class="box-label">Worked Example — solving for an unknown δ</span>
+          Stage 1: 3.5% effective quarterly, 18 months<br>
+          Stage 2: 9% nominal half-yearly, 1 year<br>
+          Unknown Stage 3: Force of Interest δ, 2 years<br>
+          Overall EAR = 9%, total n = 4.5 years<br>
+          → Expected unknown δ ≈ 4.66787% p.a.
+        </div>
+        <div class="box caution">
+          <span class="box-label">Caution</span>
+          Double-check the Rate Type for every stage — Nominal and Effective Periodic both need an m value, but it means something different for each.
+        </div>
+      </section>
+
+      <section class="entry" id="s12">
+        <div class="entry-head">
+          <div class="entry-num">12</div>
+          <div class="entry-titles">
+            <h2>Multi-Investment Calculator</h2>
+            <div class="tier">Advanced Tool</div>
+          </div>
+        </div>
+        <div class="module-tags"><span class="module-tag">Multi-Investment Calculator</span></div>
+        <p>Combines up to five lump-sum investments — made on different dates, possibly spanning up to four different interest-rate periods — into a single Future Value (FV mode) or Present Value (PV mode) at one target or reference date.</p>
+        <h4 class="sub">Step 1 — define rate periods</h4>
+        <p>Enter up to four interest-rate periods with their start/end dates, nominal rate, and compounding frequency p. Each period's effective periodic rate is derived automatically.</p>
+        <h4 class="sub">Step 2 — enter investments</h4>
+        <p>Enter each investment's amount, investment date, and target date. This produces an approximate FV by day-counting between dates — a convenient quick check.</p>
+        <h4 class="sub">Step 3 — the precise method</h4>
+        <ol class="steps">
+          <li>For each investment, enter the number of compounding periods it spends in each rate segment (columns correspond to Periods 1–4 from Step 1).</li>
+          <li>FV at Target is computed for each investment automatically.</li>
+          <li>Read the Total Accumulated Value in the Summary block.</li>
+        </ol>
+        <div class="box formula">
+          <span class="box-label">Formula</span>
+          <div class="eq">FV = Amount · (1+i₁)<sup>n1</sup> · (1+i₂)<sup>n2</sup> · ...</div>
+          <div class="note">n1, n2, ... = compounding periods spent in each rate segment</div>
+        </div>
+        <div class="box example">
+          <span class="box-label">Worked Example — FV mode, three investments</span>
+          Three investments of R50 000 each, spanning rate periods of 6% (p=4), 7.5% (p=1), 7.8% (p=12)<br>
+          FV₁ = R60 749.39 &nbsp; FV₂ = R54 697.83 &nbsp; FV₃ = R51 981.96<br>
+          Total = R167 429.18
+        </div>
+        <h4 class="sub">PV mode</h4>
+        <p>Toggle the Mode setting to PV to discount investments back to a single reference date instead of accumulating them forward. Step 3 works the same way in reverse: enter periods each investment is ahead of the reference date.</p>
+        <div class="box formula">
+          <span class="box-label">Formula</span>
+          <div class="eq">PV = Amount / [(1+i₁)<sup>n1</sup> · (1+i₂)<sup>n2</sup> · ...]</div>
+          <div class="note">Same segment-period method, applied as a discount</div>
+        </div>
+        <div class="box example">
+          <span class="box-label">Worked Example — PV mode</span>
+          Investments: R50 000 (1 Mar 2021), R75 000 (31 Jul 2022), R62 000 (1 Oct 2024)<br>
+          Rates: 6.25% p.a. (2020–2022), 7.15% p.a. (2023+)<br>
+          Reference date = 1 Jan 2020 → Expected total PV ≈ R156 518.91
+        </div>
+        <div class="box caution">
+          <span class="box-label">Caution</span>
+          Confirm the Mode setting says FV or PV before reading the Summary block — the calculation behaves differently in each mode.
+        </div>
+      </section>
+
+      <section class="entry" id="s13">
+        <div class="entry-head">
+          <div class="entry-num">13</div>
+          <div class="entry-titles">
+            <h2>Phased Annuity Accumulator</h2>
+            <div class="tier">Advanced Tool</div>
+          </div>
+        </div>
+        <div class="module-tags"><span class="module-tag">Phased Annuity</span></div>
+        <p>Handles annuities where the payment amount, the rate, or both change across up to four distinct phases. Each phase can be level or increasing, Arrears or Advance — every phase (plus an optional initial lump sum) is forward-accumulated to one final date.</p>
+        <h4 class="sub">Step-by-step</h4>
+        <ol class="steps">
+          <li>Enter an Initial Lump Sum C if applicable (0 if none).</li>
+          <li>For each phase used: Payment X, Payments/yr p, Rate value, Rate type, Compounding m, Duration (years), Payment timing.</li>
+          <li>For an increasing phase, also fill in Growth rate j and Increase every k periods. Leave both blank for a level phase.</li>
+          <li>Leave any unused phase completely blank — it is ignored automatically.</li>
+          <li>Read Total Accumulated Value (Final FV) and the Step-by-Step Breakdown table.</li>
+        </ol>
+        <div class="box-grid">
+          <div class="box formula">
+            <span class="box-label">Formula</span>
+            <div class="eq">FV (arrears, level) = X · [(1+i)<sup>np</sup> − 1] / i</div>
+            <div class="note">i = eff. periodic rate per payment, np = p × n</div>
+          </div>
+          <div class="box formula">
+            <span class="box-label">Formula</span>
+            <div class="eq">FV (advance, level) = FV<sub>arrears</sub> · (1+i)</div>
+            <div class="note">Shifts every payment one period earlier</div>
+          </div>
+        </div>
+        <div class="box formula">
+          <span class="box-label">Formula</span>
+          <div class="eq">Forward accumulation = FV<sub>phase</sub> · (1+EAR<sub>next</sub>)<sup>years remaining</sup> · ...</div>
+          <div class="note">Each phase's FV is carried forward through every later phase's own rate</div>
+        </div>
+        <div class="box example">
+          <span class="box-label">Worked Example — three level phases</span>
+          Phase 1: X=5000, p=12, r=8% nominal monthly, n=2, Arrears<br>
+          Phase 2: X=5000, p=12, r=9% EAR, n=2, Arrears<br>
+          Phase 3: X=5000, p=12, i(4)/4=1.5% eff. periodic, n=1, Arrears<br>
+          → Final FV = R363 678.63
+        </div>
+        <div class="box example">
+          <span class="box-label">Worked Example — increasing 5% every year</span>
+          Phase 1: X=6000, p=12, r=6% nominal monthly, n=6, Arrears, j=5%, k=12<br>
+          → FV (monthly) = R582 765.76
+        </div>
+        <div class="box example">
+          <span class="box-label">Worked Example — advance, increase every 6 months</span>
+          Phase 1: X=5000, p=12, i(12)/12=1.5% eff. periodic, n=30, Advance, j=2%, k=6<br>
+          → R90 149 781.06
+        </div>
+        <div class="box-grid">
+          <div class="box tip">
+            <span class="box-label">Tip</span>
+            j = growth rate per group of k periods (e.g. 0.05 for 5%). k = number of periods per group (e.g. 12 if monthly payments increase yearly; 2 if quarterly payments increase every half-year).
+          </div>
+          <div class="box caution">
+            <span class="box-label">Caution</span>
+            Fully clear — not just zero — any phase you are not using. A stray rate or X value left in an unused phase will be added into the total.
+          </div>
+        </div>
+      </section>
+
+      <section class="entry" id="s14">
+        <div class="entry-head">
+          <div class="entry-num">14</div>
+          <div class="entry-titles">
+            <h2>Retirement Planning Calculators</h2>
+            <div class="tier">Advanced Tool</div>
+          </div>
+        </div>
+        <div class="module-tags"><span class="module-tag">Retirement Calculator</span><span class="module-tag">Two-Scenario Comparison</span></div>
+        <p>Solves the classic save-now, withdraw-later problem: find the level (or inflation-growing) periodic payment X needed during a saving phase so that a target withdrawal stream — or a single lump-sum goal — can be funded during retirement. The single-scenario version is complemented by a two-scenario comparison, a lump-sum goal mode, and a shortfall (top-up) solver.</p>
+        <h4 class="sub">Step-by-step</h4>
+        <ol class="steps">
+          <li>Enter Nominal interest rate r, Compounding periods m, Payment frequency p.</li>
+          <li>Enter Saving horizon n1 and Withdrawal horizon n2 (years).</li>
+          <li>Enter Initial lump sum P0 (0 if none) and Annual inflation rate f.</li>
+          <li>Enter First withdrawal today W0 — the real value of the first retirement withdrawal.</li>
+          <li>Read the First Payment result.</li>
+        </ol>
+        <div class="box formula">
+          <span class="box-label">Formula</span>
+          <div class="eq">i = (1 + r/m)<sup>m/p</sup> − 1</div>
+          <div class="note">Effective periodic rate, matched to the payment frequency</div>
+        </div>
+        <div class="box formula">
+          <span class="box-label">Formula</span>
+          <div class="eq">FV(withdrawals) = W · [(1+i)<sup>N2</sup> − (1+j)<sup>N2</sup>] / (i − j)</div>
+          <div class="note">N2 = p × n2 withdrawal periods, j = growth rate per period (from inflation f) — an increasing-annuity FV</div>
+        </div>
+        <div class="box formula">
+          <span class="box-label">Formula</span>
+          <div class="eq">X = Shortfall / FV-factor of the savings stream</div>
+          <div class="note">This is the headline answer most retirement questions ask for</div>
+        </div>
+        <div class="box example">
+          <span class="box-label">Worked Example</span>
+          r=9%, m=12, p=12, n1=40 yrs, n2=20 yrs, P0=R1000, f=6%, W0=R4000<br>
+          → First Monthly Payment X = R739.11
+        </div>
+        <h4 class="sub">Two scenarios, lump-sum goal, shortfall solver</h4>
+        <p>A Goal Type setting funds either a single target amount ("Lump sum goal") or ongoing withdrawals ("Retirement income stream," using n2). Two columns let you compare two scenarios — e.g. different starting ages — side by side.</p>
+        <div class="box example">
+          <span class="box-label">Worked Example — lump-sum goal, two starting ages</span>
+          Both: r=6%, m=12, p=12, n2=20 yrs, P0=0, f=4%, target W0=R8 000 000 lump sum<br>
+          Starting at 25, n1=40 yrs → X = R10 963.55<br>
+          Starting at 35, n1=30 yrs → X = R16 407.04
+        </div>
+        <h4 class="sub">Shortfall (top-up) solver</h4>
+        <p>Use this when a known savings amount X is already committed but is insufficient to reach the target — the solver finds an additional bonus payment Y, paid at its own frequency and growth rate, to close the gap.</p>
+        <div class="box formula">
+          <span class="box-label">Formula</span>
+          <div class="eq">Y = Remaining Shortfall / FV-factor of the bonus stream</div>
+          <div class="note">Remaining Shortfall = Target − FV of the already-committed savings X</div>
+        </div>
+        <div class="box example">
+          <span class="box-label">Worked Example — shortfall solver</span>
+          Already saving X=R6 000/month, target FV=R600 000<br>
+          Bonus paid annually, bonus growth j=5%, r=6% monthly, saving horizon n1=6 yrs<br>
+          → Y ≈ R2 188.81
+        </div>
+      </section>
+
+      <section class="entry" id="s15">
+        <div class="entry-head">
+          <div class="entry-num">15</div>
+          <div class="entry-titles">
+            <h2>Sensitivity Analysis</h2>
+            <div class="tier">Advanced Tool</div>
+          </div>
+        </div>
+        <div class="module-tags"><span class="module-tag">Sensitivity Analysis</span></div>
+        <p>Shows how the retirement first-payment answer responds to changes in one or more assumptions — useful for understanding how robust a savings plan is to changing conditions.</p>
+        <table>
+          <thead><tr><th>Table</th><th>What it varies</th><th>What stays fixed</th></tr></thead>
+          <tbody>
+            <tr><td>Interest Rate Sensitivity</td><td>Nominal rate r, 6%–18%</td><td>All other retirement inputs</td></tr>
+            <tr><td>Inflation Rate Sensitivity</td><td>Inflation f, 4%–15%</td><td>All other retirement inputs</td></tr>
+            <tr><td>Combined Sensitivity</td><td>Both r and f, row by row</td><td>P0 and W0 at base case</td></tr>
+            <tr><td>Scenario Comparison</td><td>Named what-if cases, one change at a time</td><td>Base case = r=12%, f=8%</td></tr>
+          </tbody>
+        </table>
+        <div class="box tip">
+          <span class="box-label">Tip</span>
+          All four tables recalculate automatically the moment any base input changes — no manual re-entry needed.
+        </div>
+      </section>
+
+      <!-- PART V -->
+      <div class="part-divider"><span class="roman">Part V — Reference</span><span class="line"></span></div>
+
+      <section class="entry" id="s16">
+        <div class="entry-head">
+          <div class="entry-num">16</div>
+          <div class="entry-titles">
+            <h2>Formula Guides</h2>
+            <div class="tier">Reference</div>
+          </div>
+        </div>
+        <div class="module-tags"><span class="module-tag">Formula Guide</span><span class="module-tag">Advanced Formula Guide</span></div>
+        <p>Two built-in reference sections let you look up any formula at a glance.</p>
+        <h4 class="sub">Formula Guide — core &amp; extended functionality</h4>
+        <ul class="bullets">
+          <li>Quick navigation table — exactly which module to use for any calculation type</li>
+          <li>Section 1: all interest rate conversion formulas with notation</li>
+          <li>Section 2: single investment formulas, compound and simple interest</li>
+          <li>Section 3: all 8 level annuity solve-for formulas, arrears and advance</li>
+          <li>Section 4: increasing annuity formulas, including every-k-period cases</li>
+          <li>Section 5: loan amortization formulas — interest, capital, outstanding balance</li>
+          <li>Section 6: continuous compounding and continuous annuity formulas</li>
+          <li>Section 7: complete notation quick-reference table</li>
+          <li>Section 8: four fully worked examples with step-by-step solutions</li>
+          <li>Section 9: common mistakes and how to avoid them</li>
+        </ul>
+        <h4 class="sub">Advanced Formula Guide — companion reference for the advanced tools</h4>
+        <ul class="bullets">
+          <li>Section A: Variable Rate Solver — growth factors per rate type, unknown-rate solving</li>
+          <li>Section B: Multi-Investment Calculator — FV and PV combination methods</li>
+          <li>Section C: Phased Annuity Accumulator — phase formulas and forward accumulation</li>
+          <li>Section D: Retirement Planning — full derivation chain</li>
+          <li>Section E: Sensitivity Analysis — what each table varies and holds fixed</li>
+          <li>Section F: additional notation used only in the advanced tools</li>
+          <li>Section G: common mistakes specific to the advanced tools</li>
+        </ul>
+      </section>
+
+      <section class="entry" id="s17">
+        <div class="entry-head">
+          <div class="entry-num">17</div>
+          <div class="entry-titles">
+            <h2>Graphs &amp; Visual Tools</h2>
+            <div class="tier">Reference</div>
+          </div>
+        </div>
+        <p>Each major module has a linked chart that updates dynamically based on your inputs.</p>
+        <table>
+          <thead><tr><th>Chart</th><th>What it shows</th></tr></thead>
+          <tbody>
+            <tr><td>Single Investment Growth</td><td>Growth of a single investment over time</td></tr>
+            <tr><td>Annuity Graphs</td><td>PV balance and FV growth of an annuity — two lines, shown together</td></tr>
+            <tr><td>Amortization Graphs</td><td>Loan balance over time — how the outstanding balance declines</td></tr>
+            <tr><td>Continuous Growth Graphs</td><td>Continuous investment and annuity growth curves</td></tr>
+            <tr><td>Rate Comparison</td><td>Nominal compounding vs. force of interest, same quoted rate</td></tr>
+            <tr><td>Variable Rate Balance</td><td>Balance growth through each stage of a variable-rate chain</td></tr>
+          </tbody>
+        </table>
+        <div class="box tip">
+          <span class="box-label">Tip</span>
+          Each calculator module has a link to its corresponding chart — look for it near the module's result cells.
+        </div>
+      </section>
+
+      <section class="entry" id="s18">
+        <div class="entry-head">
+          <div class="entry-num">18</div>
+          <div class="entry-titles">
+            <h2>Common Mistakes &amp; Troubleshooting</h2>
+            <div class="tier">Reference</div>
+          </div>
+        </div>
+        <table>
+          <thead><tr><th>Problem</th><th>Solution</th></tr></thead>
+          <tbody>
+            <tr><td>#NUM! error in rate rows</td><td>No valid mathematical solution for those inputs. Check FV &gt; PV (for positive rates) and n &gt; 0.</td></tr>
+            <tr><td>#DIV/0! in annuity rows</td><td>A required input is zero. Check that rate i ≠ 0 and X ≠ 0 where needed.</td></tr>
+            <tr><td>Answer seems too large</td><td>Check n is in years and the payment frequency p is correct. Total periods = n × p.</td></tr>
+            <tr><td>Wrong PV/AV for annuity-due</td><td>Confirm Payment Type is set to Advance, or multiply the arrears result by (1+i) manually to verify.</td></tr>
+            <tr><td>Rate conversion gives unexpected result</td><td>Confirm the correct Given Rate Type. Nominal and Effective Periodic both require knowing m.</td></tr>
+            <tr><td>Dropdowns not responding</td><td>Macros may be disabled. Close and reopen the workbook, then click Enable Content.</td></tr>
+            <tr><td>Amortization table shows wrong balance</td><td>Ensure Extra Payment is 0 if no lump sum was made, and that T1/T2 fall within the loan term.</td></tr>
+            <tr><td>Force of interest δ looks wrong</td><td>Confirm EAR was entered as a decimal before requesting δ = ln(1+EAR).</td></tr>
+            <tr><td>Variable Rate Solver total looks off</td><td>Confirm the m column means the right thing for each stage's Rate Type.</td></tr>
+            <tr><td>Multi-Investment total looks off</td><td>Confirm the Mode setting is correct (FV vs PV) before reading the Summary block.</td></tr>
+            <tr><td>Phased Annuity total too high/low</td><td>Fully clear any unused phase — a stray value left behind is still added into the total.</td></tr>
+            <tr><td>Retirement scenario answer meaningless</td><td>Check the Goal type matches what you are solving for — lump sum vs income stream.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="entry" id="s19">
+        <div class="entry-head">
+          <div class="entry-num">19</div>
+          <div class="entry-titles">
+            <h2>Complete Notation Reference</h2>
+            <div class="tier">Reference</div>
+          </div>
+        </div>
+        <table>
+          <thead><tr><th>Symbol</th><th>Name</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td>i</td><td>Effective Annual Rate (EAR)</td><td>Annual growth rate after compounding — the master reference rate</td></tr>
+            <tr><td>i<sup>(m)</sup></td><td>Nominal rate</td><td>Quoted per year, compounded m times/year</td></tr>
+            <tr><td>i<sup>(m)</sup>/m</td><td>Effective periodic rate</td><td>Rate per compounding period = (1+EAR)<sup>1/m</sup> − 1</td></tr>
+            <tr><td>δ</td><td>Force of interest</td><td>Continuous rate = ln(1+EAR)</td></tr>
+            <tr><td>n</td><td>Term in years</td><td>Whole or fractional number of years</td></tr>
+            <tr><td>m</td><td>Compounding frequency</td><td>Periods per year for compounding</td></tr>
+            <tr><td>p</td><td>Payment frequency</td><td>Payments per year (may differ from m)</td></tr>
+            <tr><td>nper</td><td>Total periods</td><td>n × p, used directly in formulas</td></tr>
+            <tr><td>PV</td><td>Present Value</td><td>Value today</td></tr>
+            <tr><td>AV / FV</td><td>Accumulated / Future Value</td><td>Value at a future date</td></tr>
+            <tr><td>P / C</td><td>Principal / Capital</td><td>Initial lump sum or loan amount</td></tr>
+            <tr><td>X</td><td>Periodic payment</td><td>Fixed payment per period in an annuity</td></tr>
+            <tr><td>g / j</td><td>Growth rate</td><td>Rate at which annuity payments increase each group</td></tr>
+            <tr><td>k</td><td>Group size</td><td>Periods between payment increases</td></tr>
+            <tr><td>G</td><td>Number of groups</td><td>Total periods ÷ k</td></tr>
+            <tr><td>f</td><td>Inflation rate</td><td>Annual price inflation</td></tr>
+            <tr><td>T1, T2</td><td>Term boundaries</td><td>Start and end period for an analysis range</td></tr>
+            <tr><td>GF</td><td>Growth Factor</td><td>(1+rate)<sup>periods</sup> multiplier for one stage (Variable Rate Solver)</td></tr>
+            <tr><td>P0</td><td>Initial lump sum</td><td>Once-off amount at t=0, in addition to regular payments (Retirement)</td></tr>
+            <tr><td>n1 / n2</td><td>Saving / Withdrawal horizon</td><td>Years saving (n1), years drawing down (n2)</td></tr>
+            <tr><td>W0</td><td>First withdrawal (today's money)</td><td>Real value of the first retirement withdrawal</td></tr>
+            <tr><td>Y</td><td>Bonus / top-up payment</td><td>Solved-for additional payment when savings fall short (shortfall solver)</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+    </div>
+
+    <footer>
+      Interest &amp; Investment Calculator — User Guide
+    </footer>
+
+  </main>
+</div>
+
+<a href="#top" class="backtotop" id="backtotop" aria-label="Back to top">↑</a>
+
+<script>
+  const links = document.querySelectorAll('.toc-part li a');
+  const sections = Array.from(links).map(a => document.querySelector(a.getAttribute('href')));
+  function onScroll(){
+    let idx = 0;
+    const y = window.scrollY + 120;
+    sections.forEach((sec, i) => { if(sec && sec.offsetTop <= y) idx = i; });
+    links.forEach(l => l.classList.remove('active'));
+    if(links[idx]) links[idx].classList.add('active');
+
+    const btt = document.getElementById('backtotop');
+    if(window.scrollY > 600) btt.classList.add('show'); else btt.classList.remove('show');
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+</script>
+
+</body>
+</html>
